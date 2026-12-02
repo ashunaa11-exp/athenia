@@ -6,27 +6,51 @@
 <title>ATHENIA — Discord Music Bot</title>
 <style>
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
     background: #FFF6E9;
     color: #111;
     margin: 0;
     padding: 0;
+    overflow-x: hidden;
   }
-  .wrap { max-width: 780px; margin: 0 auto; padding: 24px 20px 64px; }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 24px 20px 64px; position: relative; z-index: 1; }
+  /* Floating background notes */
+  .notes-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .notes-bg span {
+    position: absolute; font-weight: 900; color: #111; opacity: .07;
+    animation: floaty 7s ease-in-out infinite;
+  }
+  @keyframes floaty {
+    0%, 100% { transform: translateY(0) rotate(-6deg); }
+    50% { transform: translateY(-22px) rotate(8deg); }
+  }
   /* Top bar */
   .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
   .brand {
     font-weight: 900; font-size: 1.3em; letter-spacing: 1px; text-decoration: none; color: #111;
     background: #FFC800; border: 3px solid #111; border-radius: 12px;
     padding: 8px 14px; box-shadow: 4px 4px 0 #111;
+    transition: transform .15s ease, box-shadow .15s ease;
+    display: inline-block;
+    animation: wiggle 4s ease-in-out infinite;
+  }
+  .brand:hover { transform: translate(-2px, -2px) rotate(-2deg); box-shadow: 6px 6px 0 #111; }
+  @keyframes wiggle {
+    0%, 88%, 100% { transform: rotate(0deg); }
+    90% { transform: rotate(-2deg); }
+    94% { transform: rotate(2deg); }
+    98% { transform: rotate(-1deg); }
   }
   .topbar nav { display: flex; gap: 10px; }
   .nav-link {
     font-weight: 800; font-size: 0.9em; text-decoration: none; color: #111;
     background: #fff; border: 3px solid #111; border-radius: 10px;
     padding: 8px 12px; box-shadow: 3px 3px 0 #111;
+    transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
   }
+  .nav-link:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 #111; background: #FFC800; }
   .nav-link:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #111; }
   /* Hero */
   h1 {
@@ -34,22 +58,121 @@
     margin: 0 0 14px; letter-spacing: -1px;
   }
   h1 .hl { background: #FFC800; padding: 0 10px; border: 3px solid #111; border-radius: 12px; box-shadow: 5px 5px 0 #111; display: inline-block; }
+  .hl-word { display: inline-block; }
+  .hl-word.swap { animation: popword .45s cubic-bezier(.2, 1.6, .4, 1); }
+  @keyframes popword {
+    0% { transform: translateY(10px) scale(.85); opacity: 0; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+  }
   p.lead { font-size: 1.15em; font-weight: 600; line-height: 1.55; margin: 20px 0 22px; max-width: 580px; }
   .badges { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 26px; }
-  .badge { font-size: 0.82em; font-weight: 800; border: 2px solid #111; border-radius: 999px; padding: 4px 12px; background: #fff; }
+  .badge {
+    font-size: 0.82em; font-weight: 800; border: 2px solid #111; border-radius: 999px;
+    padding: 4px 12px; background: #fff;
+    transition: transform .15s ease, background .15s ease;
+    cursor: default;
+  }
+  .badge:hover { transform: translateY(-3px) rotate(-1deg); background: #FFC800; }
   .badge-yellow { background: #FFC800; }
   /* Buttons */
-  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 40px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 28px; }
   .btn {
     display: inline-block; font-weight: 800; font-size: 1.05em; text-decoration: none; color: #111;
     padding: 14px 24px; border: 3px solid #111; border-radius: 14px;
-    box-shadow: 5px 5px 0 #111; transition: transform .08s ease, box-shadow .08s ease;
+    box-shadow: 5px 5px 0 #111; transition: transform .12s ease, box-shadow .12s ease;
   }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 #111; }
   .btn:active { transform: translate(4px, 4px); box-shadow: 1px 1px 0 #111; }
   .btn-yellow { background: #FFC800; }
   .btn-white { background: #fff; }
+  /* Marquee ticker */
+  .ticker {
+    border: 3px solid #111; border-radius: 12px; background: #111; color: #FFF6E9;
+    overflow: hidden; margin: 0 0 36px; box-shadow: 5px 5px 0 #FFC800;
+  }
+  .ticker-track {
+    display: flex; gap: 0; white-space: nowrap; width: max-content;
+    animation: marquee 22s linear infinite;
+    padding: 10px 0; font-weight: 800; font-size: 0.95em; letter-spacing: 1px;
+  }
+  .ticker-track span { padding: 0 18px; }
+  .ticker:hover .ticker-track { animation-play-state: paused; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   /* Section heading */
   h2 { font-size: 1.45em; font-weight: 900; margin: 40px 0 16px; }
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .6s ease, transform .6s cubic-bezier(.2, .8, .3, 1); }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  /* Demo player */
+  .player {
+    background: #fff; border: 3px solid #111; border-radius: 18px;
+    box-shadow: 8px 8px 0 #111; padding: 20px 22px; margin-bottom: 8px;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .player:hover { transform: translate(-2px, -2px); box-shadow: 10px 10px 0 #111; }
+  .player-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .player-title { font-weight: 900; font-size: 1.05em; letter-spacing: 0.5px; }
+  .player-live {
+    font-size: 0.75em; font-weight: 800; background: #111; color: #fff;
+    border-radius: 999px; padding: 4px 10px; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .player-live .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; animation: blink 1.2s ease-in-out infinite; }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+  .player-main { display: flex; gap: 16px; align-items: center; }
+  .cover {
+    width: 96px; height: 96px; min-width: 96px; border: 3px solid #111; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.6em; font-weight: 900; color: #fff;
+    transition: background .4s ease;
+    box-shadow: 4px 4px 0 #111;
+  }
+  .cover.spin { animation: coverspin 9s linear infinite; }
+  @keyframes coverspin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .player-info { flex: 1; min-width: 0; }
+  .song-title { font-weight: 900; font-size: 1.25em; line-height: 1.2; }
+  .song-title a { color: #111; text-decoration: none; border-bottom: 3px solid #FFC800; }
+  .song-artist { font-weight: 700; color: #555; margin-top: 2px; }
+  .song-req { font-size: 0.85em; font-weight: 600; color: #777; margin-top: 6px; }
+  .song-src { font-size: 0.85em; font-weight: 800; margin-top: 4px; }
+  .eq { display: flex; align-items: flex-end; gap: 3px; height: 22px; margin-top: 10px; }
+  .eq i { display: block; width: 5px; background: #111; border-radius: 3px; height: 6px; }
+  .player.playing .eq i { animation: eqbounce 0.9s ease-in-out infinite; }
+  .player.playing .eq i:nth-child(2) { animation-delay: .12s; }
+  .player.playing .eq i:nth-child(3) { animation-delay: .24s; }
+  .player.playing .eq i:nth-child(4) { animation-delay: .06s; }
+  .player.playing .eq i:nth-child(5) { animation-delay: .3s; }
+  .player.playing .eq i:nth-child(6) { animation-delay: .18s; }
+  .player.playing .eq i:nth-child(7) { animation-delay: .36s; }
+  @keyframes eqbounce { 0%, 100% { height: 6px; } 50% { height: 22px; } }
+  .progress { margin-top: 16px; }
+  .progress-bar {
+    height: 12px; border: 2px solid #111; border-radius: 999px; background: #fff;
+    overflow: hidden; cursor: pointer;
+  }
+  .progress-fill {
+    height: 100%; width: 0%; background: #FFC800;
+    transition: width .5s linear; border-right: 2px solid #111;
+  }
+  .progress-times { display: flex; justify-content: space-between; font-size: 0.8em; font-weight: 800; margin-top: 6px; }
+  .panel { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .panel button {
+    font-family: inherit; font-weight: 800; font-size: 0.9em; cursor: pointer; color: #111;
+    background: #fff; border: 3px solid #111; border-radius: 10px; padding: 8px 14px;
+    box-shadow: 3px 3px 0 #111; transition: transform .1s ease, box-shadow .1s ease, background .15s ease;
+  }
+  .panel button:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #111; }
+  .panel button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #111; }
+  .panel button.on { background: #4ADE80; }
+  .panel button.danger { background: #F87171; color: #fff; }
+  .player-hint { font-size: 0.82em; font-weight: 600; color: #777; margin: 10px 0 0; }
+  .queue-list { margin: 12px 0 0; padding: 0; list-style: none; display: none; }
+  .queue-list.open { display: block; animation: popword .3s ease; }
+  .queue-list li {
+    display: flex; justify-content: space-between; gap: 10px;
+    padding: 8px 4px; border-bottom: 2px solid #eee; font-weight: 700; font-size: 0.92em;
+  }
+  .queue-list li:last-child { border-bottom: none; }
+  .queue-list .q-dur { color: #777; font-weight: 800; }
   /* Feature grid */
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 2.5em; } }
@@ -57,7 +180,12 @@
     background: #fff; border: 3px solid #111; border-radius: 16px;
     box-shadow: 6px 6px 0 #111; overflow: hidden;
     display: flex; flex-direction: column;
+    transition: transform .18s ease, box-shadow .18s ease;
+    transform-style: preserve-3d;
+    will-change: transform;
+    cursor: default;
   }
+  .card:hover { box-shadow: 10px 10px 0 #111; }
   .card .tab { height: 14px; border-bottom: 3px solid #111; }
   .tab-green { background: #4ADE80; }
   .tab-yellow { background: #FACC15; }
@@ -70,7 +198,9 @@
     display: inline-flex; align-items: center; justify-content: center;
     width: 52px; height: 52px; border: 3px solid #111; border-radius: 12px;
     font-size: 1.25em; font-weight: 900; margin-bottom: 14px;
+    transition: transform .2s cubic-bezier(.2, 1.6, .4, 1);
   }
+  .card:hover .num { transform: rotate(-6deg) scale(1.12); }
   .num-green { background: #4ADE80; }
   .num-yellow { background: #FACC15; }
   .num-pink { background: #F472B6; }
@@ -83,18 +213,42 @@
   /* Commands */
   .cmd-card { background: #fff; border: 3px solid #111; border-radius: 16px; box-shadow: 6px 6px 0 #111; padding: 20px 24px; }
   .cmd-card ul { margin: 0; padding-left: 0; list-style: none; }
-  .cmd-card li { display: flex; align-items: baseline; gap: 12px; padding: 8px 0; border-bottom: 2px solid #eee; font-weight: 600; }
+  .cmd-card li {
+    display: flex; align-items: baseline; gap: 12px; padding: 8px 0;
+    border-bottom: 2px solid #eee; font-weight: 600; cursor: pointer;
+    border-radius: 8px; transition: background .12s ease, transform .12s ease;
+  }
+  .cmd-card li:hover { background: #FFF6E9; transform: translateX(4px); }
   .cmd-card li:last-child { border-bottom: none; }
   .cmd-card code { background: #FFC800; border: 2px solid #111; border-radius: 8px; padding: 2px 10px; font-weight: 800; white-space: nowrap; }
   .cmd-card span { color: #444; }
+  .cmd-hint { font-size: 0.82em; font-weight: 600; color: #777; margin: 10px 0 0; }
   /* Legal */
   .legal-row { display: flex; flex-wrap: wrap; gap: 14px; }
   .legal-row a { flex: 1; min-width: 200px; text-align: center; }
   footer { margin-top: 48px; padding-top: 20px; border-top: 3px solid #111; font-weight: 600; color: #555; font-size: 0.95em; }
   footer a { color: #111; font-weight: 800; }
+  /* Toast */
+  .toast {
+    position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 80px);
+    background: #111; color: #fff; font-weight: 800; font-size: 0.95em;
+    border: 3px solid #111; border-radius: 12px; padding: 12px 20px;
+    box-shadow: 5px 5px 0 #FFC800; opacity: 0; pointer-events: none;
+    transition: transform .3s cubic-bezier(.2, 1.4, .4, 1), opacity .3s ease;
+    z-index: 50; white-space: nowrap;
+  }
+  .toast.show { transform: translate(-50%, 0); opacity: 1; }
 </style>
 </head>
 <body>
+<div class="notes-bg" aria-hidden="true">
+  <span style="left: 6%; top: 12%; font-size: 3em; animation-delay: 0s;">♪</span>
+  <span style="left: 88%; top: 20%; font-size: 2.4em; animation-delay: 1.2s;">♫</span>
+  <span style="left: 12%; top: 62%; font-size: 2em; animation-delay: 2s;">♫</span>
+  <span style="left: 82%; top: 68%; font-size: 3.2em; animation-delay: 0.6s;">♪</span>
+  <span style="left: 45%; top: 88%; font-size: 2.2em; animation-delay: 1.6s;">♪</span>
+</div>
+
 <div class="wrap">
   <div class="topbar">
     <a class="brand" href="#">ATHENIA</a>
@@ -104,12 +258,12 @@
     </nav>
   </div>
 
-  <h1>Play now.<br>Listen <span class="hl">anytime.</span></h1>
+  <h1>Play now.<br>Listen <span class="hl"><span class="hl-word" id="hlWord">anytime.</span></span></h1>
   <p class="lead"><strong>ATHENIA</strong> is a Discord music bot. Play songs from a link or a title, build server playlists, and enjoy music together in voice.</p>
 
   <div class="badges">
     <span class="badge badge-yellow">Verified bot</span>
-    <span class="badge">23 slash commands</span>
+    <span class="badge">21 slash commands</span>
     <span class="badge">Spotify + YouTube Music</span>
     <span class="badge">Bahasa Indonesia</span>
   </div>
@@ -119,9 +273,48 @@
     <a class="btn btn-white" href="https://discord.gg/r3dxZc9E7M">Join ATHENIA AREA</a>
   </div>
 
-  <h2>What ATHENIA does</h2>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack">
+      <span>NOW PLAYING — FADED</span><span>•</span><span>/play</span><span>•</span><span>/lirik</span><span>•</span><span>/playlist</span><span>•</span><span>/8d</span><span>•</span><span>/slowed</span><span>•</span><span>/bassboost</span><span>•</span><span>/ngomong</span><span>•</span><span>/musiccard</span><span>•</span><span>SPOTIFY + YOUTUBE MUSIC</span><span>•</span>
+    </div>
+  </div>
+
+  <h2 class="reveal">Try the player</h2>
+  <div class="player reveal" id="player">
+    <div class="player-head">
+      <span class="player-title">Now Playing</span>
+      <span class="player-live"><span class="dot"></span>LIVE DEMO</span>
+    </div>
+    <div class="player-main">
+      <div class="cover" id="cover">♪</div>
+      <div class="player-info">
+        <div class="song-title"><a href="#" id="songTitle">Faded</a></div>
+        <div class="song-artist" id="songArtist">Alan Walker</div>
+        <div class="song-req">Requested by @ashunaa</div>
+        <div class="song-src">▶ YouTube • <span id="songDur">3:33</span></div>
+        <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <div class="progress">
+      <div class="progress-bar" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-times"><span id="timeNow">0:00</span><span id="timeTotal">3:33</span></div>
+    </div>
+    <div class="panel">
+      <button type="button" id="btnPrev">Previous</button>
+      <button type="button" id="btnPlay">Pause</button>
+      <button type="button" id="btnSkip">Skip</button>
+      <button type="button" class="danger" id="btnStop">Stop</button>
+      <button type="button" id="btnShuffle">Shuffle</button>
+      <button type="button" id="btnRepeat">Repeat</button>
+      <button type="button" id="btnQueue">Queue</button>
+    </div>
+    <ul class="queue-list" id="queueList"></ul>
+    <p class="player-hint">Demo interaktif — tombolnya benar-benar bisa diklik, seperti panel di Discord. Tanpa suara, hanya animasi.</p>
+  </div>
+
+  <h2 class="reveal">What ATHENIA does</h2>
   <div class="grid">
-    <div class="card">
+    <div class="card reveal">
       <div class="tab tab-green"></div>
       <div class="body">
         <div class="num num-green">01</div>
@@ -130,7 +323,7 @@
         <span class="meta">/play · /cari</span>
       </div>
     </div>
-    <div class="card">
+    <div class="card reveal">
       <div class="tab tab-yellow"></div>
       <div class="body">
         <div class="num num-yellow">02</div>
@@ -139,7 +332,7 @@
         <span class="meta">/playlist · /queue</span>
       </div>
     </div>
-    <div class="card">
+    <div class="card reveal">
       <div class="tab tab-pink"></div>
       <div class="body">
         <div class="num num-pink">03</div>
@@ -148,7 +341,7 @@
         <span class="meta">/8d · /slowed · /bassboost</span>
       </div>
     </div>
-    <div class="card">
+    <div class="card reveal">
       <div class="tab tab-purple"></div>
       <div class="body">
         <div class="num num-purple">04</div>
@@ -157,7 +350,7 @@
         <span class="meta">/ngomong</span>
       </div>
     </div>
-    <div class="card">
+    <div class="card reveal">
       <div class="tab tab-lime"></div>
       <div class="body">
         <div class="num num-lime">05</div>
@@ -166,7 +359,7 @@
         <span class="meta">/autoplay</span>
       </div>
     </div>
-    <div class="card">
+    <div class="card reveal">
       <div class="tab tab-blue"></div>
       <div class="body">
         <div class="num num-blue">06</div>
@@ -177,20 +370,21 @@
     </div>
   </div>
 
-  <h2>Popular commands</h2>
-  <div class="cmd-card">
-    <ul>
-      <li><code>/play</code><span>Play a song by title or link</span></li>
-      <li><code>/cari</code><span>Search and pick from the top 5 results</span></li>
-      <li><code>/queue</code><span>See what's up next</span></li>
-      <li><code>/playlist</code><span>Create and manage server playlists</span></li>
-      <li><code>/autoplay</code><span>Keep the music going automatically</span></li>
-      <li><code>/ngomong</code><span>Make ATHENIA speak your text</span></li>
+  <h2 class="reveal">Popular commands</h2>
+  <div class="cmd-card reveal">
+    <ul id="cmdList">
+      <li data-cmd="/play"><code>/play</code><span>Play a song by title or link</span></li>
+      <li data-cmd="/cari"><code>/cari</code><span>Search and pick from the top 5 results</span></li>
+      <li data-cmd="/queue"><code>/queue</code><span>See what's up next</span></li>
+      <li data-cmd="/playlist"><code>/playlist</code><span>Create and manage server playlists</span></li>
+      <li data-cmd="/autoplay"><code>/autoplay</code><span>Keep the music going automatically</span></li>
+      <li data-cmd="/ngomong"><code>/ngomong</code><span>Make ATHENIA speak your text</span></li>
     </ul>
+    <p class="cmd-hint">Klik salah satu command untuk menyalinnya.</p>
   </div>
 
-  <h2>Legal</h2>
-  <div class="legal-row">
+  <h2 class="reveal">Legal</h2>
+  <div class="legal-row reveal">
     <a class="btn btn-white" href="terms.html">Terms of Service</a>
     <a class="btn btn-white" href="privacy.html">Privacy Policy</a>
   </div>
@@ -199,5 +393,210 @@
     Questions? Contact the developer through the <a href="https://discord.gg/r3dxZc9E7M">ATHENIA AREA</a> Discord server.
   </footer>
 </div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Reveal on scroll ---------- */
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+
+  /* ---------- Hero word swap ---------- */
+  var words = ["anytime.", "together.", "anywhere.", "on repeat."];
+  var hl = document.getElementById("hlWord");
+  var wi = 0;
+  setInterval(function () {
+    wi = (wi + 1) % words.length;
+    hl.classList.remove("swap");
+    void hl.offsetWidth;
+    hl.textContent = words[wi];
+    hl.classList.add("swap");
+  }, 2600);
+
+  /* ---------- Marquee: duplicate content for a seamless loop ---------- */
+  var ticker = document.getElementById("tickerTrack");
+  ticker.innerHTML += ticker.innerHTML;
+
+  /* ---------- Card tilt on hover (desktop only) ---------- */
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (fine) {
+    document.querySelectorAll(".card").forEach(function (card) {
+      card.addEventListener("mousemove", function (ev) {
+        var r = card.getBoundingClientRect();
+        var x = (ev.clientX - r.left) / r.width - 0.5;
+        var y = (ev.clientY - r.top) / r.height - 0.5;
+        card.style.transform = "translateY(-6px) rotateX(" + (-y * 5).toFixed(2) + "deg) rotateY(" + (x * 5).toFixed(2) + "deg)";
+      });
+      card.addEventListener("mouseleave", function () { card.style.transform = ""; });
+    });
+  }
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2200);
+  }
+
+  /* ---------- Command copy ---------- */
+  document.getElementById("cmdList").addEventListener("click", function (ev) {
+    var li = ev.target.closest("li[data-cmd]");
+    if (!li) return;
+    var cmd = li.getAttribute("data-cmd");
+    function done() { showToast("Disalin: " + cmd); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(cmd).then(done, done);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = cmd; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta); done();
+    }
+  });
+
+  /* ---------- Demo player ---------- */
+  var songs = [
+    { title: "Faded", artist: "Alan Walker", dur: 213, grad: "linear-gradient(135deg,#111,#444)", note: "♪" },
+    { title: "The Spectre", artist: "Alan Walker", dur: 194, grad: "linear-gradient(135deg,#7C3AED,#DB2777)", note: "♫" },
+    { title: "Sign of the Times", artist: "Harry Styles", dur: 340, grad: "linear-gradient(135deg,#B45309,#F59E0B)", note: "♪" },
+    { title: "Blinding Lights", artist: "The Weeknd", dur: 202, grad: "linear-gradient(135deg,#DC2626,#111)", note: "♫" },
+    { title: "Merry Christmas, Please Don't Call", artist: "Bleachers", dur: 237, grad: "linear-gradient(135deg,#059669,#111)", note: "♪" }
+  ];
+  var player = document.getElementById("player");
+  var cover = document.getElementById("cover");
+  var songTitle = document.getElementById("songTitle");
+  var songArtist = document.getElementById("songArtist");
+  var songDur = document.getElementById("songDur");
+  var timeNow = document.getElementById("timeNow");
+  var timeTotal = document.getElementById("timeTotal");
+  var progressFill = document.getElementById("progressFill");
+  var progressBar = document.getElementById("progressBar");
+  var btnPlay = document.getElementById("btnPlay");
+  var btnShuffle = document.getElementById("btnShuffle");
+  var btnRepeat = document.getElementById("btnRepeat");
+  var btnQueue = document.getElementById("btnQueue");
+  var queueList = document.getElementById("queueList");
+
+  var idx = 0, playing = true, pos = 0, timer = null;
+  var shuffle = false, repeat = 0; /* 0 off, 1 song, 2 queue */
+
+  function fmt(s) {
+    s = Math.max(0, Math.floor(s));
+    return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  }
+  function renderSong(announce) {
+    var s = songs[idx];
+    songTitle.textContent = s.title;
+    songArtist.textContent = s.artist;
+    songDur.textContent = fmt(s.dur);
+    timeTotal.textContent = fmt(s.dur);
+    cover.style.background = s.grad;
+    cover.textContent = s.note;
+    cover.classList.toggle("spin", playing);
+    renderQueue();
+    if (announce) showToast("Memutar " + s.title + " — " + s.artist);
+  }
+  function renderProgress() {
+    var s = songs[idx];
+    var pct = s.dur ? (pos / s.dur) * 100 : 0;
+    progressFill.style.width = Math.min(100, pct) + "%";
+    timeNow.textContent = fmt(pos);
+  }
+  function renderQueue() {
+    var items = [];
+    for (var k = 1; k <= 3; k++) {
+      var s = songs[(idx + k) % songs.length];
+      items.push("<li><span>" + (k) + ". " + s.title + " — " + s.artist + "</span><span class=\"q-dur\">" + fmt(s.dur) + "</span></li>");
+    }
+    queueList.innerHTML = items.join("");
+  }
+  function tick() {
+    pos += 0.5;
+    var s = songs[idx];
+    if (pos >= s.dur) {
+      if (repeat === 1) { pos = 0; }
+      else { nextSong(false); return; }
+    }
+    renderProgress();
+  }
+  function startTimer() {
+    stopTimer();
+    timer = setInterval(tick, 500);
+  }
+  function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
+  function setPlaying(on) {
+    playing = on;
+    player.classList.toggle("playing", on);
+    cover.classList.toggle("spin", on);
+    btnPlay.textContent = on ? "Pause" : "Resume";
+    if (on) startTimer(); else stopTimer();
+  }
+  function nextSong(announce) {
+    if (shuffle) {
+      var n; do { n = Math.floor(Math.random() * songs.length); } while (n === idx && songs.length > 1);
+      idx = n;
+    } else {
+      idx = (idx + 1) % songs.length;
+    }
+    pos = 0; renderSong(announce !== false); renderProgress();
+  }
+  function prevSong() {
+    if (pos > 3) { pos = 0; renderProgress(); return; }
+    idx = (idx - 1 + songs.length) % songs.length;
+    pos = 0; renderSong(true); renderProgress();
+  }
+
+  btnPlay.addEventListener("click", function () {
+    setPlaying(!playing);
+    showToast(playing ? "Dilanjutkan (Resume)" : "Dijeda (Pause)");
+  });
+  document.getElementById("btnSkip").addEventListener("click", function () {
+    nextSong(true); showToast("Lagu dilewati (Skip)");
+  });
+  document.getElementById("btnPrev").addEventListener("click", function () {
+    prevSong(); showToast("Previous: kembali ke " + songs[idx].title);
+  });
+  document.getElementById("btnStop").addEventListener("click", function () {
+    pos = 0; setPlaying(false); renderProgress();
+    showToast("Musik berhenti & antrean dibersihkan");
+  });
+  btnShuffle.addEventListener("click", function () {
+    shuffle = !shuffle;
+    btnShuffle.classList.toggle("on", shuffle);
+    showToast(shuffle ? "Shuffle: nyala" : "Shuffle: mati");
+  });
+  btnRepeat.addEventListener("click", function () {
+    repeat = (repeat + 1) % 3;
+    btnRepeat.classList.toggle("on", repeat !== 0);
+    btnRepeat.textContent = repeat === 0 ? "Repeat" : (repeat === 1 ? "Repeat: Lagu ini" : "Repeat: Antrean");
+    showToast(repeat === 0 ? "Repeat: mati" : (repeat === 1 ? "Repeat: lagu ini" : "Repeat: antrean"));
+  });
+  btnQueue.addEventListener("click", function () {
+    var open = queueList.classList.toggle("open");
+    btnQueue.classList.toggle("on", open);
+  });
+  progressBar.addEventListener("click", function (ev) {
+    var r = progressBar.getBoundingClientRect();
+    var ratio = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width));
+    pos = ratio * songs[idx].dur;
+    renderProgress();
+  });
+  songTitle.addEventListener("click", function (ev) { ev.preventDefault(); });
+
+  renderSong(false);
+  renderProgress();
+  setPlaying(true);
+})();
+</script>
 </body>
 </html>
