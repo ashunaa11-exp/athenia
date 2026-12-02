@@ -5,35 +5,191 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ATHENIA — Discord Music Bot</title>
 <style>
-  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #0f0f14; color: #f2f2f5; margin: 0; padding: 0; }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
-  h1 { color: #ffc800; font-size: 2.2em; margin: 0 0 8px; }
-  p.lead { color: #b9b9c4; font-size: 1.1em; }
-  .card { background: #1a1a22; border: 1px solid #2a2a35; border-radius: 14px; padding: 20px 22px; margin-top: 24px; }
-  a { color: #ffc800; }
-  ul { line-height: 1.7; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: #FFF6E9;
+    color: #111;
+    margin: 0;
+    padding: 0;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 20px 18px 64px; }
+  /* Top bar */
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+  .icon-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; background: #fff;
+    border: 3px solid #111; border-radius: 12px;
+    box-shadow: 4px 4px 0 #111; font-size: 22px; text-decoration: none; color: #111;
+  }
+  .topbar .right { display: flex; gap: 12px; }
+  /* Hero */
+  h1 {
+    font-size: 3.2em; line-height: 1.02; font-weight: 900;
+    margin: 0 0 12px; letter-spacing: -1px;
+  }
+  h1 .moon { color: #111; }
+  h1 .name { color: #111; background: #FFC800; padding: 0 10px; border: 3px solid #111; border-radius: 12px; box-shadow: 5px 5px 0 #111; display: inline-block; }
+  p.lead { font-size: 1.15em; font-weight: 600; line-height: 1.5; margin: 18px 0 24px; max-width: 560px; }
+  /* Buttons */
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 36px; }
+  .btn {
+    display: inline-block; font-weight: 800; font-size: 1.05em; text-decoration: none; color: #111;
+    padding: 14px 22px; border: 3px solid #111; border-radius: 14px;
+    box-shadow: 5px 5px 0 #111; transition: transform .08s ease, box-shadow .08s ease;
+  }
+  .btn:active { transform: translate(4px, 4px); box-shadow: 1px 1px 0 #111; }
+  .btn-yellow { background: #FFC800; }
+  .btn-white { background: #fff; }
+  /* Section heading */
+  h2 { font-size: 1.5em; font-weight: 900; margin: 36px 0 16px; }
+  /* Feature grid (collection cards) */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 2.5em; } }
+  .card {
+    background: #fff; border: 3px solid #111; border-radius: 16px;
+    box-shadow: 6px 6px 0 #111; padding: 0 0 16px; overflow: hidden; position: relative;
+  }
+  .card .tab { height: 14px; border-bottom: 3px solid #111; }
+  .tab-green { background: #4ADE80; }
+  .tab-yellow { background: #FACC15; }
+  .tab-pink { background: #F472B6; }
+  .tab-purple { background: #A78BFA; }
+  .tab-lime { background: #A3E635; }
+  .tab-blue { background: #60A5FA; }
+  .card .body { padding: 16px 16px 0; }
+  .card .icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 52px; height: 52px; border: 3px solid #111; border-radius: 12px;
+    font-size: 26px; margin-bottom: 12px;
+  }
+  .icon-green { background: #4ADE80; }
+  .icon-yellow { background: #FACC15; }
+  .icon-pink { background: #F472B6; }
+  .icon-purple { background: #A78BFA; }
+  .icon-lime { background: #A3E635; }
+  .icon-blue { background: #60A5FA; }
+  .card h3 { font-size: 1.15em; font-weight: 900; margin: 0 0 6px; }
+  .card p { font-size: 0.95em; font-weight: 500; line-height: 1.5; color: #333; margin: 0; }
+  .card .meta { display: inline-block; margin-top: 10px; font-size: 0.8em; font-weight: 800; background: #111; color: #fff; padding: 3px 8px; border-radius: 999px; }
+  /* Commands */
+  .cmd-card { background: #fff; border: 3px solid #111; border-radius: 16px; box-shadow: 6px 6px 0 #111; padding: 20px 22px; }
+  .cmd-card ul { margin: 0; padding-left: 0; list-style: none; line-height: 2; font-weight: 600; }
+  .cmd-card code { background: #FFC800; border: 2px solid #111; border-radius: 8px; padding: 1px 8px; font-weight: 800; }
+  /* Legal */
+  .legal-row { display: flex; flex-wrap: wrap; gap: 14px; }
+  .legal-row a { flex: 1; min-width: 200px; text-align: center; }
+  footer { margin-top: 44px; font-weight: 600; color: #555; font-size: 0.95em; }
+  footer a { color: #111; font-weight: 800; }
+  .badges { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 8px; }
+  .badge { font-size: 0.82em; font-weight: 800; border: 2px solid #111; border-radius: 999px; padding: 4px 10px; background: #fff; }
+  .badge-yellow { background: #FFC800; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>🌙 ATHENIA</h1>
-  <p class="lead">A Discord music bot. Play songs from a link or a title, build server playlists, and enjoy music together in voice.</p>
-  <div class="card">
-    <h2>What ATHENIA does</h2>
+  <div class="topbar">
+    <a class="icon-btn" href="#" title="ATHENIA">🌙</a>
+    <div class="right">
+      <a class="icon-btn" href="terms.html" title="Terms of Service">📄</a>
+      <a class="icon-btn" href="https://discord.com/oauth2/authorize?client_id=1577162011429834864&amp;permissions=36817984&amp;scope=bot%20applications.commands" title="Add to Server">➕</a>
+    </div>
+  </div>
+
+  <h1>Play now.<br>Listen <span class="name">anytime.</span></h1>
+  <p class="lead">🌙 <strong>ATHENIA</strong> is a Discord music bot. Play songs from a link or a title, build server playlists, and enjoy music together in voice.</p>
+
+  <div class="badges">
+    <span class="badge badge-yellow">✔ Verified bot</span>
+    <span class="badge">23 slash commands</span>
+    <span class="badge">Spotify + YouTube Music</span>
+    <span class="badge">Bahasa Indonesia</span>
+  </div>
+
+  <div class="cta-row">
+    <a class="btn btn-yellow" href="https://discord.com/oauth2/authorize?client_id=1577162011429834864&amp;permissions=36817984&amp;scope=bot%20applications.commands">➕ Add to Server</a>
+    <a class="btn btn-white" href="https://discord.gg/r3dxZc9E7M">💬 Join ATHENIA AREA</a>
+  </div>
+
+  <h2>What ATHENIA does</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="tab tab-green"></div>
+      <div class="body">
+        <div class="icon icon-green">🎵</div>
+        <h3>Play Music</h3>
+        <p>Play in voice from YouTube Music, YouTube links, and Spotify links — track, playlist, or album.</p>
+        <span class="meta">/play · /cari</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="tab tab-yellow"></div>
+      <div class="body">
+        <div class="icon icon-yellow">📁</div>
+        <h3>Playlists &amp; Queue</h3>
+        <p>Build server playlists, manage the queue, loop, and shuffle your music.</p>
+        <span class="meta">/playlist · /queue</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="tab tab-pink"></div>
+      <div class="body">
+        <div class="icon icon-pink">🎛️</div>
+        <h3>Audio Effects</h3>
+        <p>Shape the sound with 8D rotation, slowed, and bass boost — combine them freely.</p>
+        <span class="meta">/8d · /slowed · /bassboost</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="tab tab-purple"></div>
+      <div class="body">
+        <div class="icon icon-purple">💬</div>
+        <h3>Anime Voice</h3>
+        <p>Let ATHENIA speak your text in voice with a soft female anime voice.</p>
+        <span class="meta">/ngomong</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="tab tab-lime"></div>
+      <div class="body">
+        <div class="icon icon-lime">📊</div>
+        <h3>Welcome &amp; Stats</h3>
+        <p>Welcome &amp; goodbye messages, plus a snapshot of your server's statistics.</p>
+        <span class="meta">/welcome · /serverstat</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="tab tab-blue"></div>
+      <div class="body">
+        <div class="icon icon-blue">🪪</div>
+        <h3>Music Card</h3>
+        <p>Generate a shareable ID-style music card with a name, song, and artist.</p>
+        <span class="meta">/musiccard</span>
+      </div>
+    </div>
+  </div>
+
+  <h2>Popular commands</h2>
+  <div class="cmd-card">
     <ul>
-      <li>Plays music in voice channels from YouTube Music, YouTube links, and Spotify links (track, playlist, album).</li>
-      <li>Server playlists, queue, loop, shuffle, audio effects (8D, slowed, bass boost), and text-to-speech.</li>
-      <li>Welcome &amp; goodbye messages, server statistics, and a music card generator.</li>
+      <li><code>/play</code> — play a song by title or link</li>
+      <li><code>/cari</code> — search and pick from the top 5 results</li>
+      <li><code>/queue</code> — see what's up next</li>
+      <li><code>/playlist</code> — create and manage server playlists</li>
+      <li><code>/autoplay</code> — keep the music going automatically</li>
+      <li><code>/ngomong</code> — make ATHENIA speak your text</li>
     </ul>
   </div>
-  <div class="card">
-    <h2>Legal</h2>
-    <ul>
-      <li><a href="terms.html">Terms of Service</a></li>
-      <li><a href="privacy.html">Privacy Policy</a></li>
-    </ul>
-    <p>Questions? Contact the developer through the ATHENIA AREA Discord server.</p>
+
+  <h2>Legal</h2>
+  <div class="legal-row">
+    <a class="btn btn-white" href="terms.html">📄 Terms of Service</a>
+    <a class="btn btn-white" href="privacy.html">🔒 Privacy Policy</a>
   </div>
+
+  <footer>
+    Questions? Contact the developer through the <a href="https://discord.gg/r3dxZc9E7M">ATHENIA AREA</a> Discord server.
+  </footer>
 </div>
 </body>
 </html>
