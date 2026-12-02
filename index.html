@@ -13,42 +13,50 @@
     margin: 0;
     padding: 0;
   }
-  .wrap { max-width: 780px; margin: 0 auto; padding: 20px 18px 64px; }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 24px 20px 64px; }
   /* Top bar */
-  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
-  .icon-btn {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 48px; height: 48px; background: #fff;
-    border: 3px solid #111; border-radius: 12px;
-    box-shadow: 4px 4px 0 #111; font-size: 22px; text-decoration: none; color: #111;
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
+  .brand {
+    font-weight: 900; font-size: 1.3em; letter-spacing: 1px; text-decoration: none; color: #111;
+    background: #FFC800; border: 3px solid #111; border-radius: 12px;
+    padding: 8px 14px; box-shadow: 4px 4px 0 #111;
   }
-  .topbar .right { display: flex; gap: 12px; }
+  .topbar nav { display: flex; gap: 10px; }
+  .nav-link {
+    font-weight: 800; font-size: 0.9em; text-decoration: none; color: #111;
+    background: #fff; border: 3px solid #111; border-radius: 10px;
+    padding: 8px 12px; box-shadow: 3px 3px 0 #111;
+  }
+  .nav-link:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #111; }
   /* Hero */
   h1 {
-    font-size: 3.2em; line-height: 1.02; font-weight: 900;
-    margin: 0 0 12px; letter-spacing: -1px;
+    font-size: 3.2em; line-height: 1.04; font-weight: 900;
+    margin: 0 0 14px; letter-spacing: -1px;
   }
-  h1 .moon { color: #111; }
-  h1 .name { color: #111; background: #FFC800; padding: 0 10px; border: 3px solid #111; border-radius: 12px; box-shadow: 5px 5px 0 #111; display: inline-block; }
-  p.lead { font-size: 1.15em; font-weight: 600; line-height: 1.5; margin: 18px 0 24px; max-width: 560px; }
+  h1 .hl { background: #FFC800; padding: 0 10px; border: 3px solid #111; border-radius: 12px; box-shadow: 5px 5px 0 #111; display: inline-block; }
+  p.lead { font-size: 1.15em; font-weight: 600; line-height: 1.55; margin: 20px 0 22px; max-width: 580px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 26px; }
+  .badge { font-size: 0.82em; font-weight: 800; border: 2px solid #111; border-radius: 999px; padding: 4px 12px; background: #fff; }
+  .badge-yellow { background: #FFC800; }
   /* Buttons */
-  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 36px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 40px; }
   .btn {
     display: inline-block; font-weight: 800; font-size: 1.05em; text-decoration: none; color: #111;
-    padding: 14px 22px; border: 3px solid #111; border-radius: 14px;
+    padding: 14px 24px; border: 3px solid #111; border-radius: 14px;
     box-shadow: 5px 5px 0 #111; transition: transform .08s ease, box-shadow .08s ease;
   }
   .btn:active { transform: translate(4px, 4px); box-shadow: 1px 1px 0 #111; }
   .btn-yellow { background: #FFC800; }
   .btn-white { background: #fff; }
   /* Section heading */
-  h2 { font-size: 1.5em; font-weight: 900; margin: 36px 0 16px; }
-  /* Feature grid (collection cards) */
+  h2 { font-size: 1.45em; font-weight: 900; margin: 40px 0 16px; }
+  /* Feature grid */
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 2.5em; } }
   .card {
     background: #fff; border: 3px solid #111; border-radius: 16px;
-    box-shadow: 6px 6px 0 #111; padding: 0 0 16px; overflow: hidden; position: relative;
+    box-shadow: 6px 6px 0 #111; overflow: hidden;
+    display: flex; flex-direction: column;
   }
   .card .tab { height: 14px; border-bottom: 3px solid #111; }
   .tab-green { background: #4ADE80; }
@@ -57,58 +65,58 @@
   .tab-purple { background: #A78BFA; }
   .tab-lime { background: #A3E635; }
   .tab-blue { background: #60A5FA; }
-  .card .body { padding: 16px 16px 0; }
-  .card .icon {
+  .card .body { padding: 18px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+  .card .num {
     display: inline-flex; align-items: center; justify-content: center;
     width: 52px; height: 52px; border: 3px solid #111; border-radius: 12px;
-    font-size: 26px; margin-bottom: 12px;
+    font-size: 1.25em; font-weight: 900; margin-bottom: 14px;
   }
-  .icon-green { background: #4ADE80; }
-  .icon-yellow { background: #FACC15; }
-  .icon-pink { background: #F472B6; }
-  .icon-purple { background: #A78BFA; }
-  .icon-lime { background: #A3E635; }
-  .icon-blue { background: #60A5FA; }
+  .num-green { background: #4ADE80; }
+  .num-yellow { background: #FACC15; }
+  .num-pink { background: #F472B6; }
+  .num-purple { background: #A78BFA; }
+  .num-lime { background: #A3E635; }
+  .num-blue { background: #60A5FA; }
   .card h3 { font-size: 1.15em; font-weight: 900; margin: 0 0 6px; }
-  .card p { font-size: 0.95em; font-weight: 500; line-height: 1.5; color: #333; margin: 0; }
-  .card .meta { display: inline-block; margin-top: 10px; font-size: 0.8em; font-weight: 800; background: #111; color: #fff; padding: 3px 8px; border-radius: 999px; }
+  .card p { font-size: 0.95em; font-weight: 500; line-height: 1.55; color: #333; margin: 0; flex: 1; }
+  .card .meta { display: inline-block; align-self: flex-start; margin-top: 12px; font-size: 0.8em; font-weight: 800; background: #111; color: #fff; padding: 4px 10px; border-radius: 999px; }
   /* Commands */
-  .cmd-card { background: #fff; border: 3px solid #111; border-radius: 16px; box-shadow: 6px 6px 0 #111; padding: 20px 22px; }
-  .cmd-card ul { margin: 0; padding-left: 0; list-style: none; line-height: 2; font-weight: 600; }
-  .cmd-card code { background: #FFC800; border: 2px solid #111; border-radius: 8px; padding: 1px 8px; font-weight: 800; }
+  .cmd-card { background: #fff; border: 3px solid #111; border-radius: 16px; box-shadow: 6px 6px 0 #111; padding: 20px 24px; }
+  .cmd-card ul { margin: 0; padding-left: 0; list-style: none; }
+  .cmd-card li { display: flex; align-items: baseline; gap: 12px; padding: 8px 0; border-bottom: 2px solid #eee; font-weight: 600; }
+  .cmd-card li:last-child { border-bottom: none; }
+  .cmd-card code { background: #FFC800; border: 2px solid #111; border-radius: 8px; padding: 2px 10px; font-weight: 800; white-space: nowrap; }
+  .cmd-card span { color: #444; }
   /* Legal */
   .legal-row { display: flex; flex-wrap: wrap; gap: 14px; }
   .legal-row a { flex: 1; min-width: 200px; text-align: center; }
-  footer { margin-top: 44px; font-weight: 600; color: #555; font-size: 0.95em; }
+  footer { margin-top: 48px; padding-top: 20px; border-top: 3px solid #111; font-weight: 600; color: #555; font-size: 0.95em; }
   footer a { color: #111; font-weight: 800; }
-  .badges { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 8px; }
-  .badge { font-size: 0.82em; font-weight: 800; border: 2px solid #111; border-radius: 999px; padding: 4px 10px; background: #fff; }
-  .badge-yellow { background: #FFC800; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="topbar">
-    <a class="icon-btn" href="#" title="ATHENIA">🌙</a>
-    <div class="right">
-      <a class="icon-btn" href="terms.html" title="Terms of Service">📄</a>
-      <a class="icon-btn" href="https://discord.com/oauth2/authorize?client_id=1577162011429834864&amp;permissions=36817984&amp;scope=bot%20applications.commands" title="Add to Server">➕</a>
-    </div>
+    <a class="brand" href="#">ATHENIA</a>
+    <nav>
+      <a class="nav-link" href="terms.html">Terms</a>
+      <a class="nav-link" href="privacy.html">Privacy</a>
+    </nav>
   </div>
 
-  <h1>Play now.<br>Listen <span class="name">anytime.</span></h1>
-  <p class="lead">🌙 <strong>ATHENIA</strong> is a Discord music bot. Play songs from a link or a title, build server playlists, and enjoy music together in voice.</p>
+  <h1>Play now.<br>Listen <span class="hl">anytime.</span></h1>
+  <p class="lead"><strong>ATHENIA</strong> is a Discord music bot. Play songs from a link or a title, build server playlists, and enjoy music together in voice.</p>
 
   <div class="badges">
-    <span class="badge badge-yellow">✔ Verified bot</span>
+    <span class="badge badge-yellow">Verified bot</span>
     <span class="badge">23 slash commands</span>
     <span class="badge">Spotify + YouTube Music</span>
     <span class="badge">Bahasa Indonesia</span>
   </div>
 
   <div class="cta-row">
-    <a class="btn btn-yellow" href="https://discord.com/oauth2/authorize?client_id=1577162011429834864&amp;permissions=36817984&amp;scope=bot%20applications.commands">➕ Add to Server</a>
-    <a class="btn btn-white" href="https://discord.gg/r3dxZc9E7M">💬 Join ATHENIA AREA</a>
+    <a class="btn btn-yellow" href="https://discord.com/oauth2/authorize?client_id=1577162011429834864&amp;permissions=36817984&amp;scope=bot%20applications.commands">Add to Server</a>
+    <a class="btn btn-white" href="https://discord.gg/r3dxZc9E7M">Join ATHENIA AREA</a>
   </div>
 
   <h2>What ATHENIA does</h2>
@@ -116,7 +124,7 @@
     <div class="card">
       <div class="tab tab-green"></div>
       <div class="body">
-        <div class="icon icon-green">🎵</div>
+        <div class="num num-green">01</div>
         <h3>Play Music</h3>
         <p>Play in voice from YouTube Music, YouTube links, and Spotify links — track, playlist, or album.</p>
         <span class="meta">/play · /cari</span>
@@ -125,7 +133,7 @@
     <div class="card">
       <div class="tab tab-yellow"></div>
       <div class="body">
-        <div class="icon icon-yellow">📁</div>
+        <div class="num num-yellow">02</div>
         <h3>Playlists &amp; Queue</h3>
         <p>Build server playlists, manage the queue, loop, and shuffle your music.</p>
         <span class="meta">/playlist · /queue</span>
@@ -134,7 +142,7 @@
     <div class="card">
       <div class="tab tab-pink"></div>
       <div class="body">
-        <div class="icon icon-pink">🎛️</div>
+        <div class="num num-pink">03</div>
         <h3>Audio Effects</h3>
         <p>Shape the sound with 8D rotation, slowed, and bass boost — combine them freely.</p>
         <span class="meta">/8d · /slowed · /bassboost</span>
@@ -143,7 +151,7 @@
     <div class="card">
       <div class="tab tab-purple"></div>
       <div class="body">
-        <div class="icon icon-purple">💬</div>
+        <div class="num num-purple">04</div>
         <h3>Anime Voice</h3>
         <p>Let ATHENIA speak your text in voice with a soft female anime voice.</p>
         <span class="meta">/ngomong</span>
@@ -152,7 +160,7 @@
     <div class="card">
       <div class="tab tab-lime"></div>
       <div class="body">
-        <div class="icon icon-lime">📊</div>
+        <div class="num num-lime">05</div>
         <h3>Welcome &amp; Stats</h3>
         <p>Welcome &amp; goodbye messages, plus a snapshot of your server's statistics.</p>
         <span class="meta">/welcome · /serverstat</span>
@@ -161,7 +169,7 @@
     <div class="card">
       <div class="tab tab-blue"></div>
       <div class="body">
-        <div class="icon icon-blue">🪪</div>
+        <div class="num num-blue">06</div>
         <h3>Music Card</h3>
         <p>Generate a shareable ID-style music card with a name, song, and artist.</p>
         <span class="meta">/musiccard</span>
@@ -172,19 +180,19 @@
   <h2>Popular commands</h2>
   <div class="cmd-card">
     <ul>
-      <li><code>/play</code> — play a song by title or link</li>
-      <li><code>/cari</code> — search and pick from the top 5 results</li>
-      <li><code>/queue</code> — see what's up next</li>
-      <li><code>/playlist</code> — create and manage server playlists</li>
-      <li><code>/autoplay</code> — keep the music going automatically</li>
-      <li><code>/ngomong</code> — make ATHENIA speak your text</li>
+      <li><code>/play</code><span>Play a song by title or link</span></li>
+      <li><code>/cari</code><span>Search and pick from the top 5 results</span></li>
+      <li><code>/queue</code><span>See what's up next</span></li>
+      <li><code>/playlist</code><span>Create and manage server playlists</span></li>
+      <li><code>/autoplay</code><span>Keep the music going automatically</span></li>
+      <li><code>/ngomong</code><span>Make ATHENIA speak your text</span></li>
     </ul>
   </div>
 
   <h2>Legal</h2>
   <div class="legal-row">
-    <a class="btn btn-white" href="terms.html">📄 Terms of Service</a>
-    <a class="btn btn-white" href="privacy.html">🔒 Privacy Policy</a>
+    <a class="btn btn-white" href="terms.html">Terms of Service</a>
+    <a class="btn btn-white" href="privacy.html">Privacy Policy</a>
   </div>
 
   <footer>
