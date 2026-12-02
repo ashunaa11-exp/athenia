@@ -27,6 +27,78 @@
     0%, 100% { transform: translateY(0) rotate(-6deg); }
     50% { transform: translateY(-22px) rotate(8deg); }
   }
+  /* Welcome page */
+  .welcome {
+    position: fixed; inset: 0; z-index: 100;
+    background: #FFF6E9; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px; cursor: pointer;
+    transition: transform .65s cubic-bezier(.7, 0, .3, 1), opacity .65s ease;
+  }
+  .welcome.leave { transform: translateY(-102%); opacity: 0; pointer-events: none; }
+  .welcome-notes span {
+    position: absolute; font-weight: 900; color: #111; opacity: .08;
+    animation: floaty 7s ease-in-out infinite;
+  }
+  .welcome-inner { position: relative; z-index: 1; text-align: center; max-width: 600px; }
+  .welcome-pill {
+    display: inline-block; font-weight: 800; font-size: 0.8em; letter-spacing: 2px;
+    background: #111; color: #fff; border-radius: 999px; padding: 6px 14px;
+    animation: fadein .5s ease both .05s;
+  }
+  .welcome-title {
+    margin: 20px 0 12px; font-size: clamp(3em, 13vw, 6em); font-weight: 900;
+    letter-spacing: 2px; line-height: 1;
+  }
+  .welcome-title span {
+    display: inline-block; background: #FFC800; border: 3px solid #111;
+    border-radius: 14px; padding: 6px 12px; margin: 0 2px;
+    box-shadow: 6px 6px 0 #111;
+    animation: letterpop .5s cubic-bezier(.2, 1.6, .4, 1) both;
+  }
+  .welcome-title span:nth-child(1) { animation-delay: .08s; }
+  .welcome-title span:nth-child(2) { animation-delay: .15s; }
+  .welcome-title span:nth-child(3) { animation-delay: .22s; }
+  .welcome-title span:nth-child(4) { animation-delay: .29s; }
+  .welcome-title span:nth-child(5) { animation-delay: .36s; }
+  .welcome-title span:nth-child(6) { animation-delay: .43s; }
+  .welcome-title span:nth-child(7) { animation-delay: .5s; }
+  @keyframes letterpop {
+    0% { transform: translateY(34px) scale(.7) rotate(-6deg); opacity: 0; }
+    100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+  }
+  @keyframes fadein { 0% { opacity: 0; } 100% { opacity: 1; } }
+  .welcome-tag {
+    font-size: 1.35em; font-weight: 800; margin: 14px 0 20px;
+    animation: fadein .5s ease both .65s;
+  }
+  .welcome-eq {
+    display: flex; justify-content: center; align-items: flex-end;
+    gap: 5px; height: 30px; margin-bottom: 26px;
+    animation: fadein .5s ease both .75s;
+  }
+  .welcome-eq i {
+    display: block; width: 7px; height: 8px; background: #111; border-radius: 4px;
+    animation: eqbounce .9s ease-in-out infinite;
+  }
+  .welcome-eq i:nth-child(2) { animation-delay: .12s; }
+  .welcome-eq i:nth-child(3) { animation-delay: .24s; }
+  .welcome-eq i:nth-child(4) { animation-delay: .06s; }
+  .welcome-eq i:nth-child(5) { animation-delay: .3s; }
+  .welcome-eq i:nth-child(6) { animation-delay: .18s; }
+  .welcome-eq i:nth-child(7) { animation-delay: .36s; }
+  .welcome-btn {
+    font-family: inherit; font-weight: 900; font-size: 1.15em; cursor: pointer; color: #111;
+    background: #FFC800; border: 3px solid #111; border-radius: 14px; padding: 14px 36px;
+    box-shadow: 6px 6px 0 #111; transition: transform .12s ease, box-shadow .12s ease;
+    animation: fadein .5s ease both .85s;
+  }
+  .welcome-btn:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 #111; }
+  .welcome-btn:active { transform: translate(4px, 4px); box-shadow: 1px 1px 0 #111; }
+  .welcome-hint {
+    font-size: 0.85em; font-weight: 600; color: #777; margin: 16px 0 0;
+    animation: fadein .5s ease both .95s;
+  }
   /* Top bar */
   .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
   .brand {
@@ -243,6 +315,22 @@
 </style>
 </head>
 <body>
+<div class="welcome" id="welcome" role="dialog" aria-label="Selamat datang di ATHENIA">
+  <div class="welcome-notes" aria-hidden="true">
+    <span style="left: 8%; top: 14%; font-size: 3em;">&#9834;</span>
+    <span style="left: 86%; top: 20%; font-size: 2.4em; animation-delay: 1.2s;">&#9835;</span>
+    <span style="left: 14%; top: 74%; font-size: 2em; animation-delay: 2s;">&#9835;</span>
+    <span style="left: 82%; top: 70%; font-size: 3em; animation-delay: .6s;">&#9834;</span>
+  </div>
+  <div class="welcome-inner">
+    <span class="welcome-pill">DISCORD MUSIC BOT</span>
+    <div class="welcome-title" aria-label="ATHENIA"><span>A</span><span>T</span><span>H</span><span>E</span><span>N</span><span>I</span><span>A</span></div>
+    <p class="welcome-tag">Your Music Bot Discord</p>
+    <div class="welcome-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <button type="button" class="welcome-btn" id="welcomeBtn">Enter</button>
+    <p class="welcome-hint">Klik di mana saja untuk masuk</p>
+  </div>
+</div>
 <div class="notes-bg" aria-hidden="true">
   <span style="left: 6%; top: 12%; font-size: 3em; animation-delay: 0s;">♪</span>
   <span style="left: 88%; top: 20%; font-size: 2.4em; animation-delay: 1.2s;">♫</span>
@@ -401,6 +489,24 @@
 <script>
 (function () {
   "use strict";
+
+  /* ---------- Welcome page ---------- */
+  var welcomeEl = document.getElementById("welcome");
+  var welcomeBtn = document.getElementById("welcomeBtn");
+  var welcomeGone = false;
+  document.body.style.overflow = "hidden";
+  function closeWelcome() {
+    if (welcomeGone) return;
+    welcomeGone = true;
+    welcomeEl.classList.add("leave");
+    document.body.style.overflow = "";
+    setTimeout(function () { welcomeEl.style.display = "none"; }, 700);
+  }
+  welcomeBtn.addEventListener("click", function (ev) { ev.stopPropagation(); closeWelcome(); });
+  welcomeEl.addEventListener("click", closeWelcome);
+  document.addEventListener("keydown", function (ev) {
+    if (!welcomeGone && (ev.key === "Enter" || ev.key === "Escape" || ev.key === " ")) closeWelcome();
+  });
 
   /* ---------- Reveal on scroll ---------- */
   var io = new IntersectionObserver(function (entries) {
