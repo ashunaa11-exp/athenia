@@ -121,13 +121,9 @@
   .player-main { display: flex; gap: 16px; align-items: center; }
   .cover {
     width: 96px; height: 96px; min-width: 96px; border: 3px solid #111; border-radius: 14px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 2.6em; font-weight: 900; color: #fff;
-    transition: background .4s ease;
-    box-shadow: 4px 4px 0 #111;
+    overflow: hidden; box-shadow: 4px 4px 0 #111; background: #eee;
   }
-  .cover.spin { animation: coverspin 9s linear infinite; }
-  @keyframes coverspin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .player-info { flex: 1; min-width: 0; }
   .song-title { font-weight: 900; font-size: 1.25em; line-height: 1.2; }
   .song-title a { color: #111; text-decoration: none; border-bottom: 3px solid #FFC800; }
@@ -168,8 +164,13 @@
   .queue-list { margin: 12px 0 0; padding: 0; list-style: none; display: none; }
   .queue-list.open { display: block; animation: popword .3s ease; }
   .queue-list li {
-    display: flex; justify-content: space-between; gap: 10px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
     padding: 8px 4px; border-bottom: 2px solid #eee; font-weight: 700; font-size: 0.92em;
+  }
+  .queue-list .q-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .queue-list .q-cover {
+    width: 38px; height: 38px; min-width: 38px; border: 2px solid #111;
+    border-radius: 8px; object-fit: cover; display: block;
   }
   .queue-list li:last-child { border-bottom: none; }
   .queue-list .q-dur { color: #777; font-weight: 800; }
@@ -286,7 +287,7 @@
       <span class="player-live"><span class="dot"></span>LIVE DEMO</span>
     </div>
     <div class="player-main">
-      <div class="cover" id="cover">♪</div>
+      <div class="cover"><img id="coverImg" src="https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/0d/a3/1a/0da31af7-d0ff-9bee-c427-1b6d0336f6fc/886446321981.jpg/600x600bb.jpg" alt="Cover lagu Faded — Alan Walker"></div>
       <div class="player-info">
         <div class="song-title"><a href="#" id="songTitle">Faded</a></div>
         <div class="song-artist" id="songArtist">Alan Walker</div>
@@ -466,14 +467,14 @@
 
   /* ---------- Demo player ---------- */
   var songs = [
-    { title: "Faded", artist: "Alan Walker", dur: 213, grad: "linear-gradient(135deg,#111,#444)", note: "♪" },
-    { title: "The Spectre", artist: "Alan Walker", dur: 194, grad: "linear-gradient(135deg,#7C3AED,#DB2777)", note: "♫" },
-    { title: "Sign of the Times", artist: "Harry Styles", dur: 340, grad: "linear-gradient(135deg,#B45309,#F59E0B)", note: "♪" },
-    { title: "Blinding Lights", artist: "The Weeknd", dur: 202, grad: "linear-gradient(135deg,#DC2626,#111)", note: "♫" },
-    { title: "Merry Christmas, Please Don't Call", artist: "Bleachers", dur: 237, grad: "linear-gradient(135deg,#059669,#111)", note: "♪" }
+    { title: "Faded", artist: "Alan Walker", dur: 213, cover: "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/0d/a3/1a/0da31af7-d0ff-9bee-c427-1b6d0336f6fc/886446321981.jpg/600x600bb.jpg" },
+    { title: "The Spectre", artist: "Alan Walker", dur: 194, cover: "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/10/ad/6f/10ad6f6f-e4df-ed32-4108-ea96f06f6e14/886446723532.jpg/600x600bb.jpg" },
+    { title: "Sign of the Times", artist: "Harry Styles", dur: 340, cover: "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/3d/5e/aa/3d5eaaa3-9a86-c264-5cd5-7fac83f99a59/886446451978.jpg/600x600bb.jpg" },
+    { title: "Blinding Lights", artist: "The Weeknd", dur: 202, cover: "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/6f/bc/e6/6fbce6c4-c38c-72d8-4fd0-66cfff32f679/20UMGIM12176.rgb.jpg/600x600bb.jpg" },
+    { title: "Merry Christmas, Please Don't Call", artist: "Bleachers", dur: 237, cover: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ce/63/85/ce638513-9167-2a5c-2c4a-94b4c8f9f88f/198704216732_Cover.jpg/600x600bb.jpg" }
   ];
   var player = document.getElementById("player");
-  var cover = document.getElementById("cover");
+  var coverImg = document.getElementById("coverImg");
   var songTitle = document.getElementById("songTitle");
   var songArtist = document.getElementById("songArtist");
   var songDur = document.getElementById("songDur");
@@ -500,9 +501,8 @@
     songArtist.textContent = s.artist;
     songDur.textContent = fmt(s.dur);
     timeTotal.textContent = fmt(s.dur);
-    cover.style.background = s.grad;
-    cover.textContent = s.note;
-    cover.classList.toggle("spin", playing);
+    coverImg.src = s.cover;
+    coverImg.alt = "Cover lagu " + s.title + " — " + s.artist;
     renderQueue();
     if (announce) showToast("Memutar " + s.title + " — " + s.artist);
   }
@@ -516,7 +516,7 @@
     var items = [];
     for (var k = 1; k <= 3; k++) {
       var s = songs[(idx + k) % songs.length];
-      items.push("<li><span>" + (k) + ". " + s.title + " — " + s.artist + "</span><span class=\"q-dur\">" + fmt(s.dur) + "</span></li>");
+      items.push("<li><span class=\"q-left\"><img class=\"q-cover\" src=\"" + s.cover + "\" alt=\"Cover " + s.title + "\"><span>" + (k) + ". " + s.title + " — " + s.artist + "</span></span><span class=\"q-dur\">" + fmt(s.dur) + "</span></li>");
     }
     queueList.innerHTML = items.join("");
   }
@@ -537,7 +537,6 @@
   function setPlaying(on) {
     playing = on;
     player.classList.toggle("playing", on);
-    cover.classList.toggle("spin", on);
     btnPlay.textContent = on ? "Pause" : "Resume";
     if (on) startTimer(); else stopTimer();
   }
