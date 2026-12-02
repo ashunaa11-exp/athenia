@@ -69,9 +69,13 @@
   }
   @keyframes fadein { 0% { opacity: 0; } 100% { opacity: 1; } }
   .welcome-tag {
-    font-size: 1.35em; font-weight: 800; margin: 14px 0 20px;
-    animation: fadein .5s ease both .65s;
+    font-size: 1.35em; font-weight: 800; margin: 14px 0 20px; min-height: 1.5em;
   }
+  .tag-cursor {
+    display: inline-block; font-weight: 900; margin-left: 2px;
+    animation: cursorblink .8s step-end infinite;
+  }
+  @keyframes cursorblink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
   .welcome-eq {
     display: flex; justify-content: center; align-items: flex-end;
     gap: 5px; height: 30px; margin-bottom: 26px;
@@ -325,7 +329,7 @@
   <div class="welcome-inner">
     <span class="welcome-pill">DISCORD MUSIC BOT</span>
     <div class="welcome-title" aria-label="ATHENIA"><span>A</span><span>T</span><span>H</span><span>E</span><span>N</span><span>I</span><span>A</span></div>
-    <p class="welcome-tag">Your Music Bot Discord</p>
+    <p class="welcome-tag"><span id="tagType">Your Music Bot Discord</span><span class="tag-cursor" id="tagCursor">|</span></p>
     <div class="welcome-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <button type="button" class="welcome-btn" id="welcomeBtn">Enter</button>
     <p class="welcome-hint">Klik di mana saja untuk masuk</p>
@@ -495,6 +499,25 @@
   var welcomeBtn = document.getElementById("welcomeBtn");
   var welcomeGone = false;
   document.body.style.overflow = "hidden";
+  /* Tagline mengetik huruf per huruf */
+  var tagText = "Your Music Bot Discord";
+  var tagEl = document.getElementById("tagType");
+  var tagCursor = document.getElementById("tagCursor");
+  tagEl.textContent = "";
+  var tagIdx = 0;
+  setTimeout(function () {
+    var typeTimer = setInterval(function () {
+      tagIdx++;
+      tagEl.textContent = tagText.slice(0, tagIdx);
+      if (tagIdx >= tagText.length) {
+        clearInterval(typeTimer);
+        setTimeout(function () {
+          tagCursor.style.transition = "opacity .5s ease";
+          tagCursor.style.opacity = "0";
+        }, 1500);
+      }
+    }, 55);
+  }, 750);
   function closeWelcome() {
     if (welcomeGone) return;
     welcomeGone = true;
