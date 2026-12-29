@@ -1,51 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ATHENIA — Message Content Feature Demo</title>
-<style>
-body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#0f0f14;color:#f2f2f5;margin:0}
-.wrap{max-width:820px;margin:0 auto;padding:48px 20px 64px;line-height:1.65}
-h1,h2{color:#ffc800} a{color:#ffc800} .meta{color:#b9b9c4}
-.chat{background:#1e1f22;border:1px solid #333;border-radius:12px;padding:18px 20px;margin:16px 0}
-.msg{margin:10px 0}.user{color:#7dd3fc;font-weight:700}.bot{color:#ffc800;font-weight:700}
-.embed{background:#2b2d31;border-left:4px solid #fff;border-radius:6px;padding:12px 16px;margin:8px 0 8px 18px}
-code{background:#2b2d31;padding:1px 6px;border-radius:4px}
-</style>
-</head>
-<body><div class="wrap">
-<h1>ATHENIA — Message Content Feature Demo</h1>
-<p class="meta">Prepared 29 December 2026 for Discord Privileged Intents review (Message Content Intent). The chat panels below are clearly labelled illustrative recreations of ATHENIA's real, live features, using example text only — no real user messages are shown.</p>
-<p>ATHENIA is an Indonesian-language Discord music bot. Slash commands are the primary interface. The Message Content intent is needed only for the three opt-in text features demonstrated below.</p>
-<h2>1. Music-only text prefix (default <code>a!m</code>)</h2>
-<p>Users may type a music command as a normal message instead of a slash command. The bot must read the message text to see the prefix and the requested song. Admins can change the prefix per server with <code>/setprefix</code>.</p>
-<div class="chat">
-<p class="msg"><span class="user">user:</span> a!m Faded Alan Walker</p>
-<div class="embed"><strong>Now Playing</strong><br>Faded — Alan Walker<br>Requested by user<br>YouTube • 3:33<br><small>Queue: 00 • Volume: 100%</small></div>
-<p class="msg"><span class="user">user:</span> a!m skip</p>
-<p class="msg"><span class="bot">ATHENIA:</span> Skipped to the next song.</p>
-</div>
-<h2>2. AI chat (private thread or configured AI channel)</h2>
-<p><code>/chat</code> opens a private thread with ATHENIA; servers may also configure one AI channel where the bot replies to messages. The bot reads the user's message to generate a reply. Conversation memory is limited to the last few messages, kept in memory, and can be cleared with <code>/lupa</code>.</p>
-<div class="chat">
-<p class="msg"><span class="user">user:</span> /chat</p>
-<p class="msg"><span class="bot">ATHENIA:</span> Private thread opened: Chat with ATHENIA</p>
-<p class="msg"><span class="user">user (in thread):</span> halo, lagi apa?</p>
-<p class="msg"><span class="bot">ATHENIA:</span> Halo! Lagi santai nunggu kamu ngajak ngobrol nih. Kamu lagi apa?</p>
-</div>
-<h2>3. Global chat between participating servers</h2>
-<p>Servers that opt in configure one global chat channel. A message posted there is relayed by webhook to the global chat channels of the other participating servers, with replies threaded across servers.</p>
-<div class="chat">
-<p class="msg"><span class="user">user (Server A, #global-chat):</span> halo semua dari server A!</p>
-<p class="msg"><span class="bot">ATHENIA relay (Server B, #global-chat):</span> user: halo semua dari server A!</p>
-</div>
-<h2>4. Related features that do not need message content</h2>
-<ul>
-<li><code>/leaderboard</code> — global music listening leaderboard (slash command).</li>
-<li><code>/setemoji</code> / <code>a!setemoji</code> — per-user voice-status emoji preference.</li>
-<li><code>/panelstatus</code> — admin status panel showing online status, ping, uptime, server count and total users, auto-updated every 60 seconds.</li>
-</ul>
-<p>Users who do not want message content processed can use slash commands and avoid the prefix, AI chat, and global chat channels. See the <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Service</a>.</p>
-<p><a href="index.html">← Back to ATHENIA</a></p>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ATHENIA — Feature Demo</title><style>body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#0f0f14;color:#f2f2f5;margin:0}.wrap{max-width:820px;margin:0 auto;padding:48px 20px 64px;line-height:1.65}h1,h2,a{color:#ffc800}.meta{color:#b9b9c4}.chat{background:#1e1f22;border:1px solid #333;border-radius:12px;padding:18px 20px;margin:16px 0}.msg{margin:10px 0}.user{color:#7dd3fc;font-weight:700}.bot{color:#ffc800;font-weight:700}.embed{background:#2b2d31;border-left:4px solid #fff;border-radius:6px;padding:12px 16px;margin:8px 0 8px 18px}code{background:#2b2d31;padding:1px 6px;border-radius:4px}</style></head><body><div class="wrap">
+<h1>ATHENIA — Feature Demo</h1><p class="meta">Updated 29 December 2026. Illustrative recreations of ATHENIA's live features.</p>
+<p>ATHENIA is an Indonesian-language Discord music bot. It works through slash commands, mentions, replies, and DMs.</p>
+<h2>1. Music via slash command or mention</h2><div class="chat"><p class="msg"><span class="user">user:</span> /play Faded Alan Walker</p><div class="embed"><strong>Now Playing</strong><br>Faded — Alan Walker<br>Requested by user<br>YouTube • 3:33<br><small>Queue: 00 • Volume: 100%</small></div><p class="msg"><span class="user">user:</span> @ATHENIA skip</p><p class="msg"><span class="bot">ATHENIA:</span> Skipped to the next song.</p></div>
+<h2>2. AI chat via /chat, mention, reply, or DM</h2><div class="chat"><p class="msg"><span class="user">user:</span> /chat halo, lagi apa?</p><p class="msg"><span class="bot">ATHENIA:</span> Halo! Lagi santai nunggu kamu ngajak ngobrol nih. Kamu lagi apa?</p><p class="msg"><span class="user">user:</span> @ATHENIA ceritain dong</p></div>
+<h2>3. More slash commands</h2><ul><li><code>/leaderboard</code> — music listening leaderboard.</li><li><code>/setemoji</code> — per-user voice-status emoji preference.</li><li><code>/panelstatus</code> — admin status panel.</li><li><code>/musiccard</code> — music card image.</li></ul>
+<p><a href="index.html">← Back to ATHENIA</a> · <a href="privacy.html">Privacy Policy</a></p>
 </div></body></html>
