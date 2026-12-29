@@ -1,50 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Privacy Policy — ATHENIA</title>
-<style>
-  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #0f0f14; color: #f2f2f5; margin: 0; padding: 0; }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; line-height: 1.7; }
-  h1 { color: #ffc800; }
-  h2 { color: #ffc800; margin-top: 32px; }
-  a { color: #ffc800; }
-  .meta { color: #b9b9c4; }
-</style>
-</head>
-<body>
-<div class="wrap">
-<h1>Privacy Policy — ATHENIA</h1>
-<p class="meta">Last updated: 29 December 2026</p>
-<h2>1. What we collect</h2>
-<p>ATHENIA ("the Bot") collects only the minimum data needed to work:</p>
-<ul>
-<li><strong>Server IDs and channel IDs</strong> — to know where to send messages and which server a playlist or setting belongs to.</li>
-<li><strong>User IDs and display names</strong> — to show who requested a song, enforce per-user limits, and personalize features.</li>
-<li><strong>Server playlists and settings</strong> — playlist names and song titles/URLs you add, welcome settings, the music prefix setting (default <code>a!m</code>, changeable by admins), AI channel and global chat channel settings. These are stored on the Bot's host.</li>
-<li><strong>Leaderboard and emoji preference</strong> — your user ID, display name, total music listening time for the global leaderboard, and your chosen voice-status emoji from <code>/setemoji</code> or <code>a!setemoji</code>. These are stored on the Bot's host.</li>
-<li><strong>Message content</strong> — only for features you actively use: (a) music prefix commands such as <code>a!m &lt;song&gt;</code>; (b) AI chat, when you use <code>/chat</code>, chat in a private ATHENIA thread, or post in a channel a server has configured as an AI channel; and (c) global chat, when you post in a channel a server has configured for global chat, so your message can be relayed to participating servers. The Bot does not read messages for these features outside those commands and configured channels.</li>
-<li><strong>Chat thread mapping</strong> — server, parent channel, thread, and user IDs for your private AI chat thread. This mapping contains IDs only, not message text.</li>
-</ul>
-<p>We do not collect real names, email addresses, passwords, or payment information.</p>
-<h2>2. How we use it</h2>
-<p>The data above is used only to operate the Bot: playing music, keeping playlists/settings, showing now-playing, queue, leaderboard and status information, replying in AI chat, and relaying global chat messages. We do not sell, rent, or share your data with advertisers or other third parties, and we do not use message content to train machine learning or AI models.</p>
-<h2>3. Third-party services</h2>
-<p>To play music, the Bot sends the song title/artist you requested to music services such as YouTube Music (via Lavalink) and reads public track lists from Spotify's public embed pages. For AI chat, the message you send to the AI feature (with limited recent conversation context and your Discord display name/username) is sent to third-party AI providers through a routing gateway so they can generate a reply; providers process it to provide that reply under their own policies. Global chat messages are relayed to the global chat channels of other participating Discord servers, where other users can see them. The Bot's hosting provider may process server logs as part of running the service.</p>
-<h2>4. Storage, retention and deletion</h2>
-<p>Playlists, settings, leaderboard data, emoji preferences, and chat thread mappings are stored on the Bot's host until you delete or reset them, the feature is turned off, or the Bot is removed from the server. AI conversation memory is kept only in memory (up to the last few messages per user/thread) to provide context, is lost when the Bot restarts, and can be cleared anytime with <code>/lupa</code>. For global chat replies, the Bot stores a limited reply map (author name, message text, and the IDs of relayed copies, for at most the 200 most recent relayed messages) so replies can be threaded across servers; older entries are automatically discarded. To request deletion of your server's data, remove the Bot from your server or contact the developer through the ATHENIA AREA Discord server.</p>
-<p>Global chat relay data (author name, message content, and copy message IDs) is stored encrypted at rest on the Bot's host. It is retained for a maximum of 30 days and a maximum of 200 relayed messages; entries older than 30 days are automatically discarded when the data is loaded and when it is saved.</p></p>
-  
-<h2>5. Your choices (opt-out)</h2>
-<p>You can use slash commands for music instead of the text prefix. If you do not want your message content processed by AI chat or global chat, do not post in configured AI or global chat channels and do not use <code>/chat</code>; server admins can turn those channels off (for example with <code>/unsetaichannel</code>). Use <code>/lupa</code> to clear AI conversation memory and <code>/setemoji reset:True</code> to remove your emoji preference.</p>
-<h2>6. Children</h2>
-<p>The Bot is intended for Discord users who meet Discord's minimum age requirement (13 in most regions). We do not knowingly collect data from children under 13.</p>
-<h2>7. Changes to this policy</h2>
-<p>We may update this policy from time to time. The "Last updated" date above reflects the latest version.</p>
-<h2>8. Contact</h2>
-<p>Questions about this policy can be raised through the ATHENIA AREA Discord server.</p>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Privacy Policy — ATHENIA</title><style>body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#0f0f14;color:#f2f2f5;margin:0}.wrap{max-width:760px;margin:0 auto;padding:48px 20px 64px;line-height:1.7}h1,h2,a{color:#ffc800}.meta{color:#b9b9c4}</style></head><body><div class="wrap">
+<h1>Privacy Policy — ATHENIA</h1><p class="meta">Last updated: 29 December 2026</p>
+<h2>1. What we collect</h2><p>ATHENIA collects only the minimum data needed to work: server/channel IDs, user IDs and display names, server playlists and settings, leaderboard totals, emoji preferences, and chat-thread ID mappings (IDs only).</p>
+<p>Message content is processed only when you actively address the Bot: slash commands (for example <code>/play</code> and <code>/chat</code>), messages that mention ATHENIA, replies to ATHENIA, or direct messages to ATHENIA. Ordinary server messages that do not address the Bot are not read or stored. We do not collect real names, email addresses, passwords, or payment information.</p>
+<h2>2. How we use it</h2><p>Only to operate the Bot: playing music, keeping playlists/settings, showing now-playing, queue, leaderboard and status information, and replying in AI chat when you use <code>/chat</code>, mention ATHENIA, reply to ATHENIA, or DM ATHENIA. Data is never sold, used for advertising, or used to train machine-learning/AI models.</p>
+<h2>3. Third-party services</h2><p>Song requests are sent to music services such as YouTube Music (via Lavalink); public Spotify embed pages may be read for track lists. AI chat messages you send via <code>/chat</code>, mention, reply, or DM are sent to the configured AI provider to generate a reply.</p>
+<h2>4. Storage, retention and deletion</h2><p>Playlists, settings, leaderboard data, emoji preferences, and chat-thread mappings are stored on the Bot host until deleted or the feature is reset. Short AI conversation memory is kept only in memory for recent messages and can be cleared with <code>/lupa</code>. Server admins can remove the Bot or delete playlists/settings; users can ask for their stored data to be removed via the contact below.</p>
+<h2>5. Your choices</h2><p>You can simply not use slash commands, mentions, replies, or DMs to ATHENIA. Use <code>/lupa</code> to clear AI conversation memory.</p>
+<h2>6. Children</h2><p>The Bot is intended for Discord users who meet Discord's minimum age requirement.</p>
+<h2>7. Changes</h2><p>We may update this policy; the date above reflects the latest version.</p>
+<h2>8. Contact</h2><p>Questions can be raised through the ATHENIA AREA Discord server.</p>
 <p><a href="index.html">← Back to ATHENIA</a> · <a href="terms.html">Terms of Service</a> · <a href="demo.html">Feature demo</a></p>
-</div>
-</body>
-</html>
+</div></body></html>
